@@ -1,48 +1,36 @@
-# eco-agriculture-realtime-api
+# ECO Agriculture Realtime API
 
-A typed realtime HTTP API with in-memory persistence, request validation, and health reporting.
+A strict TypeScript API for field observations, with field-scoped queries and live Server-Sent Events (SSE) delivery.
 
-## Domain
+## Run and verify
 
-This repository implements a concrete agricultural operations design around fields and observation records.
+Requires Node.js 22 or newer.
 
-## Architecture
-
-- Domain-specific entity validation
-- Atomic JSON persistence with startup recovery
-- Immutable audit history
-- REST-style HTTP endpoints
-- Dependency-free runtime
-- Focused unit/integration tests
-- GitHub Actions CI
-
-## API
-
-Start with:
-
-```powershell
+```sh
 npm ci
+npm run check
+npm run lint
+npm test
 npm start
 ```
 
+Default address: `127.0.0.1:4175` (override with `PORT`).
+
+## HTTP interface
+
 - `GET /health`
-- `GET /fields`
-- `POST /fields`
+- `POST /observations` to record `{ "id", "fieldId", "observedAt", "kind", "severity", "notes", "measurement?", "unit?" }`
+- `GET /observations?fieldId=field-7` to list observations, optionally for one field
+- `GET /observations/stream` to subscribe to `observation` SSE events
+
+Kinds: `soil-moisture`, `pest`, `disease`, `growth-stage`, and `weather`. Severity is an integer from 0 through 5. IDs are unique for the process lifetime, timestamps are normalized to ISO UTC, and optional measurements must be finite numbers. The current service keeps data in process memory; it is a working API implementation, not a durable multi-replica event store.
 
 Example:
 
-```powershell
-curl.exe -H "Content-Type: application/json" -d "{\"id\":\"demo-1\",\"status\":\"active\"}" http://127.0.0.1:4173/fields
+```sh
+curl -X POST http://127.0.0.1:4175/observations \
+  -H 'content-type: application/json' \
+  -d '{"id":"obs-1","fieldId":"field-7","observedAt":"2025-06-01T08:30:00Z","kind":"soil-moisture","severity":2,"measurement":31.4,"unit":"%"}'
 ```
 
-## Tests
-
-```powershell
-npm ci
-npm test
-npm run check
-```
-
-## Scope
-
-This is a complete standalone starter with real validation and persistence. It is not a hosted SaaS deployment, and external identity, scaling, and operator integrations are intentionally not included.
+Read [architecture](docs/architecture.md) and visit the [project page](https://simoouahbighalinoa.github.io/eco-agriculture-realtime-api/).

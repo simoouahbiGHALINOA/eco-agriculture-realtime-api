@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECO Agriculture Realtime API</title>
+  <meta name="description" content="Validated field observations with field-scoped API queries and live SSE updates.">
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #1b1711; color: #f5eee1; }
+    body { max-width: 860px; margin: 0 auto; padding: 3rem 1.25rem; line-height: 1.65; }
+    h1 { color: #e7bd72; line-height: 1.15; } a { color: #a9d8ff; } code { color: #ffd99c; }
+    .card { border: 1px solid #55432b; border-radius: 12px; padding: 1rem 1.25rem; background: #282116; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ECO Agriculture Realtime API</h1>
+    <p>Record validated observations from agricultural fields and stream new records to connected clients.</p>
+    <section class="card">
+      <h2>Field observations</h2>
+      <p>Supports soil moisture, pest, disease, growth-stage, and weather observations with severity and optional measurements.</p>
+      <p>Query <code>/observations?fieldId=...</code> or connect to <code>/observations/stream</code> for live Server-Sent Events.</p>
+    </section>
+    <p><a href="architecture.md">Architecture documentation</a> · <a href="https://github.com/simoouahbighalinoa/eco-agriculture-realtime-api">Source repository</a></p>
+  </main>
+</body>
+</html>
